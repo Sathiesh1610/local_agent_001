@@ -23,6 +23,23 @@ The latest roster is selected by the year and month in its filename, not by
 file modification time. You can still provide explicit input and output paths
 with `python src/roster_to_ics.py <roster.xlsx> <output.ics>`.
 
+### Export corrections only
+
+After generating the full monthly calendar, compare a revised roster against
+it with:
+
+```powershell
+python src/roster_updates_to_ics.py --person "Sathiesh M"
+```
+
+The correction exporter uses the latest roster in `roster/` and compares it
+with `samples/<Name>_<Month>.ics`. It writes only new or changed daily events
+to `samples/<Name>_<Month>_UPD.ics`. Each included event has `UPD` appended to
+its title; unchanged events are omitted. If no events changed, it prints that
+fact and does not generate a correction file. A full monthly ICS must exist
+before corrections can be compared. Removed shifts are not emitted as calendar
+cancellations.
+
 ## Google Calendar sync foundation
 
 `src/google_calendar.py` now provides the direct-sync layer for the planned
