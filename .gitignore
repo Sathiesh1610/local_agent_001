@@ -6,6 +6,8 @@ __pycache__/
 credentials.json
 token.json
 google-calendar-token.json
+roster/
+samples/
 venv/
 .idea/
 .vscode/

@@ -345,6 +345,8 @@ def build_event_from_shift(event_date: date, shift_info: dict, person: str, desc
     else:
         start_time = parse_time(shift_info["start"])
         end_time = parse_time(shift_info["end"])
+        if start_time is None or end_time is None:
+            raise ValueError("Timed shift is missing a valid start or end time.")
         dtstart = format_ics_datetime(datetime.combine(event_date, start_time))
         dtend = format_ics_datetime(datetime.combine(event_date, end_time))
         # Handle next-day end times for S3 and EVE

@@ -4,6 +4,7 @@ from pathlib import Path
 from datetime import date
 
 import pandas as pd
+import pytest
 
 from src.roster_to_ics import (
     SHIFT_MAPPINGS,
@@ -109,3 +110,16 @@ def test_special_shift_description_groups() -> None:
     assert "- Chandru" in event
     assert "Colleagues in shift S3:" in event
     assert "- Deepa" in event
+
+
+def test_timed_shift_requires_valid_start_and_end_times() -> None:
+    with pytest.raises(ValueError, match="missing a valid start or end time"):
+        build_event_from_shift(
+            event_date=date(2026, 7, 2),
+            shift_info={"start": "", "end": "15:00", "summary": "Custom"},
+            person="Sathiesh M",
+            description="",
+            all_shifts={},
+            date_index=0,
+            all_names=[],
+        )
